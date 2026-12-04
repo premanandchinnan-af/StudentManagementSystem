@@ -13,7 +13,6 @@ public class StudentFilterImpl extends StudentFilter {
         this.studentMap = studentMap;
     }
 
-
     @Override
     public void filterByCourse(String course) {
 
