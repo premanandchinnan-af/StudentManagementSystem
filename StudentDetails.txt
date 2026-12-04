@@ -1,0 +1,4 @@
+101 - Student ID : 101, Name : Priya, Age : 21, Phone : 8989898909, Department : MECH, Marks : 88.75, Courses : [Data science, Python]
+102 - Student ID : 102, Name : Karthik, Age : 23, Phone : 9123456789, Department : ECE, Marks : 92.5, Courses : [Angular, Python]
+103 - Student ID : 103, Name : Divya, Age : 20, Phone : 9012345678, Department : CSE, Marks : 85.25, Courses : [Java, SpringBoot]
+104 - Student ID : 104, Name : Arjun, Age : 22, Phone : 9345678901, Department : EEE, Marks : 78.9, Courses : [Java, Angular]
