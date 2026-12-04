@@ -1,4 +1,4 @@
-package com.student;
+package com.service.interfacee;
 
 import com.model.Student;
 
@@ -10,8 +10,8 @@ public interface StudentService {
 
     void updateStudentData(String Phone, int id);
 
-    void getAllStudentsData() ;
+    void getAllStudentsData();
 
-    void getStudentDetail(int studentId) ;
+    void getStudentDetail(int studentId);
 
 }

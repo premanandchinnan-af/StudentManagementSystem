@@ -1,4 +1,4 @@
-package com.student;
+package com.repository;
 
 import com.model.Student;
 

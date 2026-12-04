@@ -1,6 +1,7 @@
-package com.student;
+package com.service.interfacee;
 
 import com.model.Student;
+import com.repository.StudentRepository;
 
 import java.util.Map;
 
@@ -9,7 +10,6 @@ public class StudentServiceUsingMapImpl implements StudentService {
 
     @Override
     public void addStudentData(Student student) {
-        //loadData();
         map.put(student.getStudentId(), student);
         System.out.println("Student id - " + student.getStudentId() + " Data added successfully");
     }
@@ -18,21 +18,16 @@ public class StudentServiceUsingMapImpl implements StudentService {
     public void getAllStudentsData() {
         System.out.println("Size is : " + map.entrySet().size());
         for (Map.Entry<Integer, Student> entry : map.entrySet()) {
-            System.out.println("Data from Map");
             System.out.println(entry.getKey() + " - " + entry.getValue());
         }
     }
 
     @Override
     public void updateStudentData(String phoneNumber, int id) {
-        if (map.containsKey(id)) {
-            Student student = map.get(id);
-            student.setPhoneNumber(phoneNumber);
-            map.put(id, student);
-            System.out.println("Data updated successfully for id - " + id);
-        } else {
-            System.out.println("No data found for id - " + id);
-        }
+        Student student = map.get(id);
+        student.setPhoneNumber(phoneNumber);
+        map.put(id, student);
+        System.out.println("Data updated successfully for id - " + id);
     }
 
     @Override

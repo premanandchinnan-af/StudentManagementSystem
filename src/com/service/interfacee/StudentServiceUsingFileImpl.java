@@ -1,6 +1,7 @@
-package com.student;
+package com.service.interfacee;
 
 import com.model.Student;
+import com.repository.StudentRepository;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -39,23 +40,17 @@ public class StudentServiceUsingFileImpl implements StudentService {
 
     private void writeFile(FileWriter fileWriter, Map<Integer, Student> map) throws IOException {
         for (Map.Entry<Integer, Student> entry : map.entrySet()) {
-            System.out.println(entry);
             fileWriter.write(entry.getKey() + " - " + entry.getValue() + "\n");
         }
     }
 
     @Override
     public void deleteStudentData(int studentId) {
-        Student removeStudent = map.remove(studentId);
-        boolean value = checkDeletion(removeStudent);
         try {
-            if (value) {
-                FileWriter fileWriter = new FileWriter("StudentDetails.txt");
-                writeFile(fileWriter, map);
-                fileWriter.close();
-            } else {
-                System.out.println("Student with ID " + studentId + " not found. Deletion failed.");
-            }
+            FileWriter fileWriter = new FileWriter("StudentDetails.txt");
+            writeFile(fileWriter, map);
+            fileWriter.close();
+            System.out.println("Data deleted successfully for id - " + studentId);
         } catch (Exception e) {
             System.out.println("Error while writing to file: " + e.getMessage());
         }
@@ -71,9 +66,12 @@ public class StudentServiceUsingFileImpl implements StudentService {
                 FileWriter fileWriter = new FileWriter("StudentDetails.txt");
                 writeFile(fileWriter, map);
                 fileWriter.close();
+                System.out.println("Update successful for student ID " + id);
             } catch (Exception e) {
                 System.out.println("Error while writing to file: " + e.getMessage());
             }
+        } else {
+            System.out.println("Student with ID " + id + " not found. Update failed.");
         }
     }
 
